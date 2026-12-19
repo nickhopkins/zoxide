@@ -343,6 +343,10 @@ const completion: Fig.Spec = {
           description: "Print score with results",
         },
         {
+          name: ["-p", "--match-parents"],
+          description: "Allow the last keyword to match any path component, not just the final one (useful with --interactive)",
+        },
+        {
           name: ["-h", "--help"],
           description: "Print help",
         },

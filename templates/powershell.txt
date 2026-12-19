@@ -134,7 +134,7 @@ function global:__zoxide_z {
 
 # Jump to a directory using interactive search.
 function global:__zoxide_zi {
-    $result = __zoxide_bin query -i "--" @args
+    $result = __zoxide_bin query -i --match-parents "--" @args
     if ($LASTEXITCODE -eq 0) {
         __zoxide_cd $result $true
     }

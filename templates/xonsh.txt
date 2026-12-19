@@ -143,7 +143,7 @@ def __zoxide_zi(args: list[str]) -> None:
     try:
         zoxide = __zoxide_bin()
         cmd = subprocess.run(
-            [zoxide, "query", "-i", "--"] + args,
+            [zoxide, "query", "-i", "--match-parents", "--"] + args,
             check=True,
             env=__zoxide_env(),
             stdout=subprocess.PIPE,

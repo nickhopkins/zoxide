@@ -113,7 +113,7 @@ complete --command __zoxide_z --no-files --arguments '(__zoxide_z_complete)'
 
 # Jump to a directory using interactive search.
 function __zoxide_zi
-    set -l result (command zoxide query --interactive -- $argv)
+    set -l result (command zoxide query --interactive --match-parents -- $argv)
     and __zoxide_cd $result
 end
 

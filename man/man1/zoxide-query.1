@@ -23,6 +23,11 @@ Use interactive selection. This option requires \fBfzf\fR(1).
 .B -l, --list
 List all results, rather than just the one with the highest frecency.
 .TP
+.B -p, --match-parents
+Allow the last keyword to match any component of the path, rather than only
+the final one. For example, \fBzoxide query -i -p foo\fR will also list
+\fB/foo/bar\fR and \fB/foo/bar/baz\fR. Most useful with \fB--interactive\fR.
+.TP
 .B -s, --score
 Print the calculated score as well as the matched path.
 .SH REPORTING BUGS

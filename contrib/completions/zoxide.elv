@@ -146,6 +146,8 @@ set edit:completion:arg-completer[zoxide] = {|@words|
             cand --list 'List all matching directories'
             cand -s 'Print score with results'
             cand --score 'Print score with results'
+            cand -p 'Allow the last keyword to match any path component, not just the final one (useful with --interactive)'
+            cand --match-parents 'Allow the last keyword to match any path component, not just the final one (useful with --interactive)'
             cand -h 'Print help'
             cand --help 'Print help'
             cand -V 'Print version'

@@ -197,6 +197,11 @@ pub struct Query {
     /// Only search within this directory
     #[clap(long, value_hint = ValueHint::DirPath, value_name = "path")]
     pub base_dir: Option<String>,
+
+    /// Allow the last keyword to match any path component, not just the
+    /// final one (useful with --interactive)
+    #[clap(long, short = 'p')]
+    pub match_parents: bool,
 }
 
 /// Remove a directory from the database

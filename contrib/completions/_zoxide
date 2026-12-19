@@ -193,6 +193,8 @@ _arguments "${_arguments_options[@]}" : \
 '(-i --interactive)--list[List all matching directories]' \
 '-s[Print score with results]' \
 '--score[Print score with results]' \
+'-p[Allow the last keyword to match any path component, not just the final one (useful with --interactive)]' \
+'--match-parents[Allow the last keyword to match any path component, not just the final one (useful with --interactive)]' \
 '-h[Print help]' \
 '--help[Print help]' \
 '-V[Print version]' \

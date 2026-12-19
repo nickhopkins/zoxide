@@ -106,7 +106,7 @@ function __zoxide_z() {
 function __zoxide_zi() {
     __zoxide_doctor
     \builtin local result
-    result="$(\command zoxide query --interactive -- "$@")" && __zoxide_cd "${result}"
+    result="$(\command zoxide query --interactive --match-parents -- "$@")" && __zoxide_cd "${result}"
 }
 
 {{ section }}

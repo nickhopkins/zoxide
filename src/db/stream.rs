@@ -90,7 +90,9 @@ impl Stream<'_, '_> {
         let mut path = path.as_str();
         match path.rfind(keywords_last) {
             Some(idx) => {
-                if path[idx + keywords_last.len()..].contains(path::is_separator) {
+                if !self.options.match_parents
+                    && path[idx + keywords_last.len()..].contains(path::is_separator)
+                {
                     return false;
                 }
                 path = &path[..idx];
@@ -129,6 +131,10 @@ pub struct StreamOptions {
     /// Only return directories within this parent directory
     /// Does not check if the path exists
     base_dir: Option<String>,
+
+    /// Allow the last keyword to match any path component, rather than only
+    /// the final one.
+    match_parents: bool,
 }
 
 impl StreamOptions {
@@ -140,6 +146,7 @@ impl StreamOptions {
             resolve_symlinks: false,
             ttl: now.saturating_sub(3 * MONTH),
             base_dir: None,
+            match_parents: false,
         }
     }
 
@@ -164,6 +171,11 @@ impl StreamOptions {
 
     pub fn with_base_dir(mut self, base_dir: Option<String>) -> Self {
         self.base_dir = base_dir;
+        self
+    }
+
+    pub fn with_match_parents(mut self, match_parents: bool) -> Self {
+        self.match_parents = match_parents;
         self
     }
 }
@@ -204,6 +216,28 @@ mod tests {
             exclude_dirs: Vec::new(),
         };
         let options = StreamOptions::new(0).with_keywords(keywords.iter());
+        let stream = Stream { db, idxs: (0..0).rev(), options };
+        assert_eq!(is_match, stream.filter_by_keywords(path));
+    }
+
+    #[rstest]
+    // Last component still matches
+    #[case(&["ba"], "/foo/bar", true)]
+    // Parent components match
+    #[case(&["fo"], "/foo/bar", true)]
+    #[case(&["foo/"], "/foo/bar/baz", true)]
+    #[case(&["foo", "ba"], "/foo/bar/baz", true)]
+    // Ordering is still enforced
+    #[case(&["bar", "foo"], "/foo/bar", false)]
+    #[case(&["qux"], "/foo/bar", false)]
+    fn query_match_parents(#[case] keywords: &[&str], #[case] path: &str, #[case] is_match: bool) {
+        let db = &mut Database {
+            path: PathBuf::new(),
+            dirs: Vec::new(),
+            dirty: false,
+            exclude_dirs: Vec::new(),
+        };
+        let options = StreamOptions::new(0).with_keywords(keywords.iter()).with_match_parents(true);
         let stream = Stream { db, idxs: (0..0).rev(), options };
         assert_eq!(is_match, stream.filter_by_keywords(path));
     }

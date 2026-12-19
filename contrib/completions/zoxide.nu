@@ -118,6 +118,7 @@ module completions {
     --score(-s)               # Print score with results
     --exclude: path           # Exclude the current directory
     --base-dir: path          # Only search within this directory
+    --match-parents(-p)       # Allow the last keyword to match any path component, not just the final one (useful with --interactive)
     --help(-h)                # Print help
     --version(-V)             # Print version
     ...keywords: string
